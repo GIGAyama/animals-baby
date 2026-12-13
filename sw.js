@@ -18,7 +18,7 @@
      ・ほかの アプリの キャッシュを 消さない（おなじ ドメインの なかま）。
        消すのは CACHE_PREFIX で はじまる ものだけ。
    ========================================================================= */
-const APP_VERSION = 'v0'; /* __APP_VERSION__ */
+const APP_VERSION = 'v6e673246'; /* __APP_VERSION__ */
 const CACHE_PREFIX = 'animals-baby-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 
@@ -30,8 +30,11 @@ const PRECACHE_URLS = [
   './install-hook.js',
   './fonts.css',
   './fonts/biz-udpgothic-400-1.woff2',
+  './fonts/biz-udpgothic-400-2.woff2',
   './fonts/biz-udpgothic-700-1.woff2',
+  './fonts/biz-udpgothic-700-2.woff2',
   './fonts/kosugi-maru-400-1.woff2',
+  './fonts/kosugi-maru-400-2.woff2',
   './css/zukan.css',
   './js/animals-data.js',
   './js/photo-credits.js',

@@ -34,7 +34,7 @@ const items = order.map((a, i) => {
         <img src="${esc(c.file)}" width="160" height="120" alt="${esc(c.alt || bare(a.name))}" loading="lazy" decoding="async">
         <div>
           <p class="name">${i + 1}ページ　${esc(bare(a.name))}${a.full && a.full !== a.name ? `（${esc(a.full)}）` : ''}</p>
-          <p><a href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></p>
+          <p><a class="file" href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></p>
           <p>撮影：${esc(c.author)}／<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.license)}</a>（Wikimedia Commons）</p>
           <p>かえた ところ：${esc(c.changes)}</p>
         </div>
@@ -63,6 +63,8 @@ const html = `<!DOCTYPE html>
     li p { margin: 0; font-size: .9rem; }
     li .name { font-weight: 700; font-size: 1.05rem; }
     .back { display: inline-flex; align-items: center; min-height: 48px; }
+    /* 1行に 1つだけの リンクは、指で おしやすい 高さを とる */
+    .file { display: inline-flex; align-items: center; min-height: 48px; }
     @media (max-width: 520px) { li { grid-template-columns: 1fr; } }
   </style>
 </head>
