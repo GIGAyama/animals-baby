@@ -1120,7 +1120,7 @@ window.zukanData = {
       { h: "いろいろな いぬ", s: [
         { k: "o", t: "いぬには たくさんの しゅるいが あり、とても <ruby>小<rt>ちい</rt></ruby>さな いぬから、とても <ruby>大<rt>おお</rt></ruby>きな いぬまで います。" },
         { k: "o", t: "おとなの いぬの おもさは、<ruby>小<rt>ちい</rt></ruby>さな チワワでは 2キログラムくらい、<ruby>大<rt>おお</rt></ruby>きな マスティフでは 60から 100キログラムくらいです。" },
-        { k: "ookisa", t: "いぬの <ruby>赤<rt>あか</rt></ruby>ちゃんは、<ruby>生<rt>う</rt></ruby>まれた とき、<ruby>小<rt>ちい</rt></ruby>さな いぬでは 100から 200グラムくらい、とても <ruby>大<rt>おお</rt></ruby>きな いぬでは 600から 800グラムくらいです。" },
+        { k: "ookisa", t: "いぬの <ruby>赤<rt>あか</rt></ruby>ちゃんは、<ruby>小<rt>ちい</rt></ruby>さな いぬでは 100から 200グラム、とても <ruby>大<rt>おお</rt></ruby>きな いぬでは 600から 800グラムくらいで <ruby>生<rt>う</rt></ruby>まれます。" },
         { k: "ookisa", t: "いぬの <ruby>赤<rt>あか</rt></ruby>ちゃんの おもさは、<ruby>小<rt>ちい</rt></ruby>さな いぬでは みかん 1こから 2こ、とても <ruby>大<rt>おお</rt></ruby>きな いぬでは りんご 2こから 3こくらいです。" }
       ] },
       { h: "あたたかい はこの <ruby>中<rt>なか</rt></ruby>で", s: [
@@ -1169,13 +1169,13 @@ window.zukanData = {
         { k: "o", t: "ねこの おかあさんは、いちどに 4ひきくらいの <ruby>赤<rt>あか</rt></ruby>ちゃんを うみます。" }
       ] },
       { h: "<ruby>生<rt>う</rt></ruby>まれた ばかりの <ruby>子<rt>こ</rt></ruby>ねこ", s: [
-        { k: "ookisa", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、<ruby>生<rt>う</rt></ruby>まれた とき 90から 100グラムくらいの おもさです。" },
+        { k: "ookisa", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、<ruby>生<rt>う</rt></ruby>まれた とき 90から 110グラムくらいの おもさです。" },
         { k: "ookisa", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんの おもさは、みかん 1こくらいです。" },
         { k: "o", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、<ruby>1日<rt>いちにち</rt></ruby>の ほとんどを ねて すごします。" },
         { k: "me", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、<ruby>生<rt>う</rt></ruby>まれた とき <ruby>目<rt>め</rt></ruby>を とじて いて、<ruby>1週間<rt>いっしゅうかん</rt></ruby>から <ruby>2週間<rt>にしゅうかん</rt></ruby>くらいで あきます。" }
       ] },
       { h: "きょうだいと くっついて", s: [
-        { k: "o", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、きょうだいと くっついて、おたがいの <ruby>体<rt>からだ</rt></ruby>で あたためあいます。" },
+        { k: "o", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、じぶんで <ruby>体<rt>からだ</rt></ruby>を あたためる ことが できないので、おかあさんや きょうだいに くっついて います。" },
         { k: "me", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんの <ruby>耳<rt>みみ</rt></ruby>は、<ruby>生<rt>う</rt></ruby>まれた ときは ぺたんと おれて いて、<ruby>2週間<rt>にしゅうかん</rt></ruby>くらいまでに ひらきます。" },
         { k: "oya", t: "ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、おなじ おかあさんから <ruby>生<rt>う</rt></ruby>まれても、1ぴきずつ <ruby>毛<rt>け</rt></ruby>の <ruby>色<rt>いろ</rt></ruby>が ちがう ことが あります。" },
         { k: "oya", t: "シャムと いう ねこの <ruby>赤<rt>あか</rt></ruby>ちゃんは、<ruby>生<rt>う</rt></ruby>まれた ときは <ruby>白<rt>しろ</rt></ruby>っぽく、あとから <ruby>耳<rt>みみ</rt></ruby>や <ruby>足<rt>あし</rt></ruby>の <ruby>先<rt>さき</rt></ruby>が こい <ruby>色<rt>いろ</rt></ruby>に なります。" }
@@ -1192,27 +1192,26 @@ window.zukanData = {
       ] }
     ],
     kazu: [
-      { l: "<ruby>生<rt>う</rt></ruby>まれた ときの おもさ", v: "90から 100グラムくらい" },
+      { l: "<ruby>生<rt>う</rt></ruby>まれた ときの おもさ", v: "90から 110グラムくらい" },
       { l: "おとなの おもさ", v: "4キログラムくらい" },
       { l: "いちどに <ruby>生<rt>う</rt></ruby>まれる かず", v: "4ひきくらい" }
     ],
-    omosa: [90, 100],
+    omosa: [90, 110],
     src: [
-      { n: "VCA Animal Hospitals「Raising Kittens」", u: "https://vcahospitals.com/know-your-pet/kitten-raising-kittens" },
-      { n: "VCA Animal Hospitals「Feeding the Nursing Cat」", u: "https://vcahospitals.com/know-your-pet/feeding-the-nursing-cat" },
-      { n: "VCA Animal Hospitals「True or False: Coat color can sometimes change as pets age」", u: "https://vcahospitals.com/resources/conditions-cat/skin-coat/true-or-false-coat-colors-can-change-over-time" },
+      { n: "International Cat Care「Cat birth」", u: "https://icatcare.org/articles/cat-birth" },
       { n: "International Cat Care「Bringing up a litter of kittens: health considerations」", u: "https://icatcare.org/articles/bringing-up-a-litter-of-kittens-health-considerations" },
-      { n: "International Cat Care「Hand-rearing kittens」", u: "https://icatcare.org/articles/hand-rearing-kittens" },
-      { n: "International Cat Care「Cat pregnancy」", u: "https://icatcare.org/articles/cat-pregnancy" },
-      { n: "コーネル大学 獣医学部 シェルター医療（Cornell Shelter Medicine）「What is “Kitten Mountain” and How Can I Help?」", u: "https://blogs.cornell.edu/cornellsheltermedicine/2023/06/01/what-is-kitten-mountain-and-how-can-i-help/" },
-      { n: "Alley Cat Allies「Newborn Kitten Progression & Cat Age Chart」", u: "https://www.alleycat.org/resources/kitten-progression/" },
-      { n: "Alley Cat Allies「How Old Is That Kitten? Kitten Guide: One Week」", u: "https://www.alleycat.org/resources/how-old-is-that-kitten-guide-one-week/" },
+      { n: "VCA Animal Hospitals「Raising Kittens」", u: "https://vcahospitals.com/know-your-pet/kitten-raising-kittens" },
       { n: "Cats Protection「Kitten Ageing Chart」", u: "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kitten-ageing-chart" },
-      { n: "Cats Protection「Cat colours」", u: "https://www.cats.org.uk/cats-blog/why-are-cats-different-colours" },
+      { n: "Cats Protection「Kitten Care」", u: "https://www.cats.org.uk/help-and-advice/pregnancy-and-kitten-care/kittencare" },
+      { n: "Cats Protection「Care of pregnant cats」（手引き）", u: "https://www.cats.org.uk/media/vtfjwa3l/pregnant-cats-2025.pdf" },
       { n: "Cats Protection「How to pick up a cat」", u: "https://www.cats.org.uk/cats-blog/how-to-pick-up-a-cat" },
       { n: "Cats Protection「Is my cat the right weight?」", u: "https://www.cats.org.uk/cats-blog/is-my-cat-the-correct-weight" },
-      { n: "PDSA（イギリスの 動物病院の 慈善団体）「Domestic breeds」", u: "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/domestic-breeds" },
+      { n: "Blue Cross（イギリスの 動物の 慈善団体）「Cat Weight Advice and Tips」", u: "https://www.bluecross.org.uk/advice/cat/food-and-weight/cat-weight" },
+      { n: "Alley Cat Allies「Newborn Kitten Progression & Cat Age Chart」", u: "https://www.alleycat.org/resources/kitten-progression/" },
+      { n: "Alley Cat Allies「How Old Is That Kitten? Kitten Guide: One Week」", u: "https://www.alleycat.org/resources/how-old-is-that-kitten-guide-one-week/" },
+      { n: "ロイヤルカナン「Kitten development from birth to adulthood」", u: "https://www.royalcanin.com/us/cats/kitten/kitten-development-from-birth-to-adulthood" },
       { n: "カリフォルニア大学デービス校 獣医遺伝学研究所（UC Davis VGL）「Colorpoint Restriction」", u: "https://vgl.vetmed.ucdavis.edu/test/colorpoint-restriction" },
+      { n: "National Geographic「How Siamese cats change their colors」", u: "https://www.nationalgeographic.com/animals/article/siamese-cats-genetic-mutation-colors" },
       { n: "Heredity（2022年）Nilson ほか「Genetics of randomly bred cats support the cradle of cat domestication being in the Near East」", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9708682" }
     ]
   },

@@ -1051,7 +1051,9 @@ a.kurabe__label:hover { background: var(--chap-soft); }
   position: relative;
   height: 18px;
   border-radius: var(--radius-pill);
-  background: repeating-linear-gradient(90deg, #efe9dd 0 1px, transparent 1px 18.87%), #f8f5ee;
+  /* 目もりの 線は 1グラム・10グラム・100グラム・1キログラム・10キログラム・100キログラム（10ばいごと）。
+     位置は js/app.js の LOG_MIN（0.5グラム）〜 LOG_MAX（150キログラム）から 計算した もの */
+  background: linear-gradient(90deg, transparent 5.38%, #e3dccd 5.38% 5.62%, transparent 5.62%, transparent 23.63%, #e3dccd 23.63% 23.87%, transparent 23.87%, transparent 41.89%, #e3dccd 41.89% 42.13%, transparent 42.13%, transparent 60.15%, #e3dccd 60.15% 60.39%, transparent 60.39%, transparent 78.41%, #e3dccd 78.41% 78.65%, transparent 78.65%, transparent 96.66%, #e3dccd 96.66% 96.90%, transparent 96.90%), #f8f5ee;
 }
 
 .kurabe__bar i {
@@ -1059,8 +1061,9 @@ a.kurabe__label:hover { background: var(--chap-soft); }
   top: 0;
   bottom: 0;
   left: var(--l);
-  width: var(--w);
-  min-width: 10px;
+  width: max(var(--w), 10px);
+  /* 10px に ひろげた 分は 左右に はんぶんずつ（まんなかが その おもさの 位置の まま） */
+  margin-left: min(0px, calc((var(--w) - 10px) / 2));
   border-radius: var(--radius-pill);
   background: var(--chap);
 }

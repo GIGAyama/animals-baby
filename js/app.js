@@ -441,13 +441,15 @@
       '<p class="kurabe__scale" aria-hidden="true"><span>← かるい</span><span>おもい →</span></p>' +
       '<ol class="kurabe">' + rows.map(function (x) {
         var left = pos(x.r[0]), right = pos(x.r[1]);
-        var w = Math.max(right - left, 1.5);
+        var w = right - left;
+        /* はばが せまい ものは、まんなかが その おもさに くるように おく（目もりの 線と ずれない ように） */
+        if (w < 1.5) { left = (left + right) / 2 - 0.75; w = 1.5; }
         if (x.m) {
           return '<li class="kurabe__row kurabe__row--mono">' +
             '<span class="kurabe__label"><span class="kurabe__ico" aria-hidden="true">' + x.m.ico + '</span>' +
             '<span class="kurabe__name">' + x.m.name + '</span>' +
             '<span class="kurabe__val">' + gramsText(x.m.g) + (x.m.g >= 20000 || x.m.g === 60 || x.m.g >= 300 ? 'くらい' : '') + '</span></span>' +
-            '<span class="kurabe__bar" aria-hidden="true"><i style="--l:' + left.toFixed(2) + '%;--w:1.5%"></i></span></li>';
+            '<span class="kurabe__bar" aria-hidden="true"><i style="--l:' + left.toFixed(2) + '%;--w:' + w.toFixed(2) + '%"></i></span></li>';
         }
         return '<li class="kurabe__row" data-chap="' + x.a.chapter + '">' +
           '<a class="kurabe__label" href="#/a/' + x.a.id + '">' +
