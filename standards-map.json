@@ -1,0 +1,142 @@
+{
+  "files": [
+    {
+      "canonical": "sw/build-sw-static.mjs",
+      "local": "tools/build-sw.mjs"
+    },
+    {
+      "canonical": "lib/giga-v5-checks.mjs",
+      "local": "scripts/lib/giga-v5-checks.mjs"
+    },
+    {
+      "canonical": "lib/run-giga-checks.mjs",
+      "local": "scripts/check-standard.mjs"
+    },
+    {
+      "canonical": "fonts/build-fonts.mjs",
+      "local": "tools/fonts/build-fonts.mjs"
+    },
+    {
+      "canonical": "fonts/chars.mjs",
+      "local": "tools/fonts/chars.mjs"
+    },
+    {
+      "canonical": "fonts/ofl.mjs",
+      "local": "tools/fonts/ofl.mjs"
+    },
+    {
+      "canonical": "web/giga-app-links.js",
+      "local": "web/giga-app-links.js"
+    },
+    {
+      "canonical": "web/giga-sw-updater.js",
+      "local": "web/giga-sw-updater.js"
+    },
+    {
+      "canonical": "agents/rules/gigaschool-standards.md",
+      "local": ".agents/rules/gigaschool-standards.md"
+    },
+    {
+      "canonical": "agents/rules/gigaschool-operations.md",
+      "local": ".agents/rules/gigaschool-operations.md"
+    },
+    {
+      "canonical": "agents/CLAUDE.md",
+      "local": "CLAUDE.md"
+    },
+    {
+      "canonical": "agents/settings.json",
+      "local": ".claude/settings.json"
+    },
+    {
+      "canonical": "agents/hooks/guard-canonical.mjs",
+      "local": ".claude/hooks/guard-canonical.mjs"
+    },
+    {
+      "canonical": "agents/hooks/announce-checks.mjs",
+      "local": ".claude/hooks/announce-checks.mjs"
+    },
+    {
+      "canonical": "agents/hooks/remind-changelog.mjs",
+      "local": ".claude/hooks/remind-changelog.mjs"
+    },
+    {
+      "canonical": "agents/subagents/giga-auditor.md",
+      "local": ".claude/agents/giga-auditor.md"
+    },
+    {
+      "canonical": "agents/subagents/giga-migrator.md",
+      "local": ".claude/agents/giga-migrator.md"
+    },
+    {
+      "canonical": "github/dependabot-actions.yml",
+      "local": ".github/dependabot.yml"
+    }
+  ],
+  "dirs": [
+    {
+      "canonical": "skills/devlog-article",
+      "local": ".claude/skills/devlog-article"
+    },
+    {
+      "canonical": "skills/devlog-article",
+      "local": ".agents/skills/devlog-article"
+    },
+    {
+      "canonical": "skills/note-article",
+      "local": ".claude/skills/note-article"
+    },
+    {
+      "canonical": "skills/note-article",
+      "local": ".agents/skills/note-article"
+    },
+    {
+      "canonical": "skills/giga-scaffold",
+      "local": ".claude/skills/giga-scaffold"
+    },
+    {
+      "canonical": "skills/giga-scaffold",
+      "local": ".agents/skills/giga-scaffold"
+    },
+    {
+      "canonical": "skills/giga-reviewer",
+      "local": ".claude/skills/giga-reviewer"
+    },
+    {
+      "canonical": "skills/giga-reviewer",
+      "local": ".agents/skills/giga-reviewer"
+    },
+    {
+      "canonical": "skills/giga-fleet",
+      "local": ".claude/skills/giga-fleet"
+    },
+    {
+      "canonical": "skills/giga-fleet",
+      "local": ".agents/skills/giga-fleet"
+    },
+    {
+      "canonical": "skills/giga-manual",
+      "local": ".claude/skills/giga-manual"
+    },
+    {
+      "canonical": "skills/giga-manual",
+      "local": ".agents/skills/giga-manual"
+    },
+    {
+      "canonical": "skills/giga-changelog",
+      "local": ".claude/skills/giga-changelog"
+    },
+    {
+      "canonical": "skills/giga-changelog",
+      "local": ".agents/skills/giga-changelog"
+    },
+    {
+      "canonical": "skills/giga-measure",
+      "local": ".claude/skills/giga-measure"
+    },
+    {
+      "canonical": "skills/giga-measure",
+      "local": ".agents/skills/giga-measure"
+    }
+  ]
+}
