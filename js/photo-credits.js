@@ -24,6 +24,18 @@
 window.photoCredits = {
   lion: [
     {
+      stage: "umare",
+      age: "<ruby>生<rt>う</rt></ruby>まれて 8<ruby>日<rt>か</rt></ruby>",
+      file: "assets/lion-umare.webp",
+      title: "File:De acht dagen oude leeuwtjes worden gewogen, Bestanddeelnr 918-2854.jpg",
+      author: "Joost Evers / Anefo（Nationaal Archief）",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:De_acht_dagen_oude_leeuwtjes_worden_gewogen,_Bestanddeelnr_918-2854.jpg",
+      changes: "切りぬき（4:3）・縮小（800×600）・ファイルを かるく するため わずかに ぼかし・WebP に 変換",
+      alt: "体重計の あみの かごから 顔を 出す、生まれて 8日の 2頭の ライオンの 赤ちゃん（1965年、アムステルダムの アルティス動物園。白黒写真）"
+    },
+    {
       stage: "sodachi",
       age: "<ruby>生<rt>う</rt></ruby>まれて 30<ruby>日<rt>にち</rt></ruby>くらい",
       file: "assets/lion-sodachi.webp",
@@ -549,20 +561,20 @@ window.photoCredits = {
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
       source: "https://commons.wikimedia.org/wiki/File:Mother_sea_otter_with_rare_twin_baby_pups_(9139425522).jpg",
       changes: "切りぬき（4:3）・縮小（800×600）・WebP に 変換",
-      alt: "海に あおむけに ういた おかあさんの むねの 上に のる、生まれて 1日か 2日の ふたごの ラッコの 赤ちゃん（アメリカ・モロベイ）"
+      alt: "海に あおむけに ういた おかあさんの むねの 上に のる、生まれて 1日か 2日の ふたごの ラッコの 赤ちゃん（アメリカ・モロベイ）",
+      main: true
     },
     {
       stage: "sodachi",
       age: "",
       file: "assets/seaotter-sodachi.webp",
-      title: "File:Sea otter with fluffy pup.jpg",
-      author: "Mike Baird from Morro Bay, USA",
-      license: "CC BY 2.0",
-      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-      source: "https://commons.wikimedia.org/wiki/File:Sea_otter_with_fluffy_pup.jpg",
-      changes: "切りぬき・縮小",
-      alt: "海に あおむけに ういた おかあさんの むねの 上で だかれて いる、ふわふわの 毛の ラッコの 赤ちゃん",
-      main: true
+      title: "File:Sea otters at Point Pinos (12320).jpg",
+      author: "Rhododendrites",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Sea_otters_at_Point_Pinos_(12320).jpg",
+      changes: "切りぬき（4:3）・縮小（800×600）・ファイルを かるく するため わずかに ぼかし・WebP に 変換",
+      alt: "海べの 岩の 上で、おとなの ラッコ（左）の よこに ねそべる、大きく なった ラッコの 子ども（アメリカ・カリフォルニアの モントレー湾）"
     },
     {
       stage: "otona",
@@ -607,28 +619,28 @@ window.photoCredits = {
   hippo: [
     {
       stage: "umare",
-      age: "",
+      age: "<ruby>生<rt>う</rt></ruby>まれて 1<ruby>週間<rt>しゅうかん</rt></ruby>くらい",
       file: "assets/hippo-umare.webp",
-      title: "File:Dierentuinen, nijlpaarden, jonge dieren, dieren, Nijlpaard, Tanja, Bestanddeelnr 920-4295.jpg",
-      author: "Anefo（Nationaal Archief）",
-      license: "CC0",
-      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-      source: "https://commons.wikimedia.org/wiki/File:Dierentuinen,_nijlpaarden,_jonge_dieren,_dieren,_Nijlpaard,_Tanja,_Bestanddeelnr_920-4295.jpg",
-      changes: "切りぬき（4:3）・縮小（800×600）・ファイルを かるく するため 背景を わずかに ぼかし・WebP に 変換",
-      alt: "水の 中の おかあさんの そばで、水べの 台の 上に 立つ 生まれた ばかりの カバの 赤ちゃん（1967年、アムステルダムの アルティス動物園。白黒写真）"
-    },
-    {
-      stage: "sodachi",
-      age: "",
-      file: "assets/hippo-sodachi.webp",
       title: "File:Mother and very small baby hippo.jpg",
       author: "Frank Wouters",
       license: "CC BY 2.0",
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
       source: "https://commons.wikimedia.org/wiki/File:Mother_and_very_small_baby_hippo.jpg",
       changes: "切りぬき・縮小",
-      alt: "水の 中で、草を たべて いる おかあさんに 顔を よせる、小さな カバの 赤ちゃん",
+      alt: "水の 中で 草を 食べて いる おかあさんに 顔を よせる、生まれて 1週間くらいの カバの 赤ちゃん（ベルギーの アントワープ動物園の イマニ）",
       main: true
+    },
+    {
+      stage: "sodachi",
+      age: "<ruby>生<rt>う</rt></ruby>まれて 2か<ruby>月<rt>げつ</rt></ruby>くらい",
+      file: "assets/hippo-sodachi.webp",
+      title: "File:Imani first walk outdoors (785707440).jpg",
+      author: "belgianchocolate from antwerpen, belgium",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Imani_first_walk_outdoors_(785707440).jpg",
+      changes: "切りぬき（4:3）・縮小（800×600）・背景の 一部を ぼかし・WebP に 変換",
+      alt: "水べの 台の 上を 歩く カバの 子どもと、水の 中から 見まもる おとなの カバ（生まれて 2か月くらいの イマニ。ベルギーの アントワープ動物園）"
     },
     {
       stage: "otona",
@@ -837,20 +849,20 @@ window.photoCredits = {
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
       source: "https://commons.wikimedia.org/wiki/File:Chevreau_de_Tozeur_(2).jpg",
       changes: "切りぬき（4:3）・縮小（800×600）・軽い ぼかし・WebP に 変換",
-      alt: "わらの 上で ねそべる、耳の たれた 茶色の 子やぎ"
+      alt: "わらの 上で ねそべる、耳の たれた 茶色の 子やぎ",
+      main: true
     },
     {
       stage: "sodachi",
-      age: "",
+      age: "<ruby>生<rt>う</rt></ruby>まれて 6か<ruby>月<rt>げつ</rt></ruby>",
       file: "assets/goat-sodachi.webp",
-      title: "File:Biquette et chevreau par Maisrimer.jpg",
-      author: "Maisrimer",
+      title: "File:Kid at kasarani estate.jpg",
+      author: "Ngangaesther",
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      source: "https://commons.wikimedia.org/wiki/File:Biquette_et_chevreau_par_Maisrimer.jpg",
-      changes: "切りぬき（4:3）・800×600 に 縮小・軽い ぼかし・WebP に 変換",
-      alt: "草の 上で、おかあさんやぎの おなかの 下に 顔を よせて おちちを さがす 子やぎ",
-      main: true
+      source: "https://commons.wikimedia.org/wiki/File:Kid_at_kasarani_estate.jpg",
+      changes: "切りぬき（4:3）・拡大（800×600）・WebP に 変換",
+      alt: "石の かべの 前で、平らな 石の 上に 立つ、茶色と 白の 子やぎ（生まれて 6か月。ケニア）"
     },
     {
       stage: "otona",

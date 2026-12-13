@@ -18,7 +18,7 @@
      ・ほかの アプリの キャッシュを 消さない（おなじ ドメインの なかま）。
        消すのは CACHE_PREFIX で はじまる ものだけ。
    ========================================================================= */
-const APP_VERSION = 'v555e7780'; /* __APP_VERSION__ */
+const APP_VERSION = 'v8d0af4da'; /* __APP_VERSION__ */
 const CACHE_PREFIX = 'animals-baby-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 
