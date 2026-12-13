@@ -179,17 +179,38 @@ if (all) {
   // 写真と 出典
   load('js/photo-credits.js');
   const pc = W.photoCredits || {};
+  // 1しゅ ぶんは 配列（3つの 時期: umare 生まれた ばかり → sodachi 大きく なって きた ころ → otona おとな）。
+  // main: true の 1まいを もくじの カードなどに つかう。ない 時期が あっても よい（むりに うめない）。
+  const STAGES = ['umare', 'sodachi', 'otona'];
+  let swHash = [];
+  try { swHash = JSON.parse(fs.readFileSync(`${repo}/sw-build.config.json`, 'utf8')).extraHash || []; } catch { /* sw-build.config が 無い */ }
   for (const a of W.animalsData) {
-    const c = pc[a.id];
-    if (!c) { E(a.id, 'photo-credits.js に 出典が ない'); continue; }
-    if (c.file !== `assets/${a.id}.webp`) E(a.id, `photo-credits の file は assets/${a.id}.webp`);
-    if (!fs.existsSync(`${repo}/${c.file}`)) E(a.id, `写真が ない ${c.file}`);
-    else if (fs.statSync(`${repo}/${c.file}`).size > 80 * 1024) E(a.id, `写真が おもすぎる（${Math.round(fs.statSync(`${repo}/${c.file}`).size / 1024)}KB。80KB まで）`);
-    for (const k of ['title', 'author', 'license', 'licenseUrl', 'source', 'changes']) {
-      if (!c[k] || typeof c[k] !== 'string') E(a.id, `photo-credits の ${k} が ない`);
-    }
-    if (c.license && (!LICENSES.test(c.license) || /NC|ND/.test(c.license))) E(a.id, `つかえない ライセンス「${c.license}」（CC0・パブリックドメイン・CC BY・CC BY-SA だけ）`);
-    if (c.source && !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(c.source)) E(a.id, `source は Commons の ファイルの ページ「${c.source}」`);
+    const raw = pc[a.id];
+    if (!raw) { E(a.id, 'photo-credits.js に 出典が ない'); continue; }
+    const list = Array.isArray(raw) ? raw : [raw];
+    if (list.filter((c) => c.main).length !== 1) E(a.id, 'photo-credits の main: true は 1まいだけ');
+    let last = -1;
+    const seen = new Set();
+    list.forEach((c, i) => {
+      const w = `photo-credits[${i}]`;
+      const si = STAGES.indexOf(c.stage);
+      if (si < 0) E(a.id, `${w}: stage は ${STAGES.join(' / ')}「${c.stage}」`);
+      if (seen.has(c.stage)) E(a.id, `${w}: おなじ 時期が 2まい「${c.stage}」`);
+      seen.add(c.stage);
+      if (si >= 0 && si < last) E(a.id, `${w}: 時期の ならびは ${STAGES.join(' → ')}`);
+      last = Math.max(last, si);
+      if (c.file !== `assets/${a.id}-${c.stage}.webp`) E(a.id, `${w}: file は assets/${a.id}-${c.stage}.webp「${c.file}」`);
+      if (!fs.existsSync(`${repo}/${c.file}`)) E(a.id, `${w}: 写真が ない ${c.file}`);
+      else if (fs.statSync(`${repo}/${c.file}`).size > 80 * 1024) E(a.id, `${w}: 写真が おもすぎる（${Math.round(fs.statSync(`${repo}/${c.file}`).size / 1024)}KB。80KB まで）`);
+      if (c.file && swHash.length && !swHash.includes(c.file)) E(a.id, `${w}: sw-build.config.json の extraHash に ${c.file} が ない（さしかえても 端末に とどかない）`);
+      for (const k of ['title', 'author', 'license', 'licenseUrl', 'source', 'changes', 'alt']) {
+        if (!c[k] || typeof c[k] !== 'string') E(a.id, `${w}: ${k} が ない`);
+      }
+      if (c.license && (!LICENSES.test(c.license) || /NC|ND/.test(c.license))) E(a.id, `${w}: つかえない ライセンス「${c.license}」（CC0・パブリックドメイン・CC BY・CC BY-SA だけ）`);
+      if (c.source && !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(c.source)) E(a.id, `${w}: source は Commons の ファイルの ページ「${c.source}」`);
+      // 写真の 上に 出る 年れい（子どもが 読む）。1・2年の 漢字・ルビ・分かち書きの きまりで 見る
+      if (c.age) checkText(a.id, `${w}.age`, c.age, { maxLen: 16 });
+    });
   }
   for (const id of Object.keys(pc)) if (!animals.has(id)) E(id, 'photo-credits.js に、一覧に ない id が ある');
 }

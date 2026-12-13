@@ -543,14 +543,99 @@ main,
   .page__fig {
     position: sticky;
     top: 76px;
+    /* 写真・時期の ボタン・かずで 見る が 画面より 高く なったら、この 中で スクロールする（下が きれない ように） */
+    max-height: calc(100vh - 88px);
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
   }
 }
 
 .photo__frame {
+  position: relative;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--chap-soft);
   aspect-ratio: 4 / 3;
+}
+
+/* いま 出して いる 写真の 時期（と 年れい）。写真の 左上に のせる */
+.photo__badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  max-width: calc(100% - 20px);
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--chap);
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(.85rem, 2.4vw, 1rem);
+  line-height: 1.7;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.photo__badge rt { color: inherit; }
+.photo__age { font-weight: 400; }
+
+/* 時期を えらぶ ボタン（生まれた ばかり・大きく なって きた ころ・おとな） */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 6px 8px;
+  border: 2px solid var(--line-bold);
+  border-radius: var(--radius-s);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+}
+
+.stage__no {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--chap-soft);
+  color: var(--chap);
+  font-size: .85em;
+}
+
+.stage[aria-pressed="true"] {
+  border-color: var(--chap);
+  background: var(--chap);
+  color: #fff;
+}
+
+.stage[aria-pressed="true"] .stage__no {
+  background: #fff;
+}
+
+.stage:focus-visible {
+  outline: 3px solid var(--chap);
+  outline-offset: 2px;
+}
+
+/* せまい がめんでは、たてに 3つ ならべて 1行で 読める ように する */
+@media (max-width: 520px) {
+  .stages { grid-template-columns: minmax(0, 1fr); }
+  .stage { justify-content: flex-start; padding-left: 12px; }
 }
 
 .photo__frame img {
@@ -1166,6 +1251,9 @@ a.kurabe__label:hover { background: var(--chap-soft); }
 .mk--photo { grid-row: span 3; padding-top: 40px; }
 
 .mk--photo img { border-radius: 8px; }
+.mk__stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
+.mk__stages i { display: block; padding: 2px 0; border: 1px solid var(--line-bold); border-radius: 6px; font-style: normal; font-size: .75rem; text-align: center; color: var(--ink-sub); }
+.mk__stages i:first-child { background: #9a4708; border-color: #9a4708; color: #fff; }
 
 .mk--text i {
   display: block;
@@ -1296,11 +1384,13 @@ a.kurabe__label:hover { background: var(--chap-soft); }
   .card,
   .turn__a,
   .booklink,
-  .gyo {
+  .gyo,
+  .stage {
     border: 2px solid ButtonText;
   }
 
   .tab.is-active,
+  .stage[aria-pressed="true"],
   .pen[aria-pressed="true"] {
     outline: 3px solid Highlight;
   }
@@ -1316,6 +1406,6 @@ a.kurabe__label:hover { background: var(--chap-soft); }
 
 @media print {
   body { background: #fff; }
-  .topbar, .penbar, .turn, .site-footer, .btn--audio { display: none !important; }
+  .topbar, .penbar, .turn, .site-footer, .btn--audio, .stages { display: none !important; }
   .page { box-shadow: none; }
 }
