@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- インストールの 合図（beforeinstallprompt）は いちばん さきに うけとる -->
+  <script src="./install-hook.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 外の サイトからは なにも 読まない（学校の フィルタで 止まらない ように）。
+       画像の 出典の リンクは <a href> なので、ここには かかわらない。
+       ⚠️ style-src の 'unsafe-inline' は 外さない こと。更新の おしらせ
+          （web/giga-sw-updater.js）は Shadow DOM の 中の <style> で 形を つけて いて、
+          外すと おしらせが 形の ない まま ページの いちばん 下に 出る。
+          おもさくらべ の ぼうの 長さも style 属性で きめて いる。 -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>どうぶつの赤ちゃんずかん - 30しゅの どうぶつ</title>
+  <meta name="description" content="小学1年生 国語「どうぶつの 赤ちゃん」で つかう、どうぶつの 赤ちゃんの ずかん。30しゅの 赤ちゃんの 写真と、見出しの ついた せつめいを よんで、生まれた ときの ようすや 大きく なって いく ようすを じぶんで 見つける ための ずかんです。">
+  <meta name="theme-color" content="#b45309">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GIGA school">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="どうぶつの赤ちゃんずかん - 30しゅの どうぶつ">
+  <meta property="og:description" content="小学1年生 国語「どうぶつの 赤ちゃん」で つかう、どうぶつの 赤ちゃんの ずかん。">
+  <meta property="og:url" content="https://animals-baby.giga-school.com/">
+  <meta property="og:image" content="https://giga-school.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GIGA school｜学校で使える Web アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <!-- 書体は じぶんの ところから 配る（生成物。node tools/fonts/build-fonts.mjs で 作りなおす）。
+       ここに Google Fonts への link を もどさない こと。 -->
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./css/zukan.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">ほんぶんへ すすむ</a>
+
+  <!-- ============ ずかんの 中の ページで 出す ほそい バー ============
+       もくじ（#/）では 出さない。どうぶつの ページでは「しおり」も 出す。 -->
+  <div class="topbar" id="topbar" hidden>
+    <a class="btn btn--nav" id="btn-back" href="#/"><span aria-hidden="true">←</span> もくじ</a>
+    <p class="topbar__where" id="topbar-where"></p>
+    <button class="btn btn--shiori" id="btn-shiori" type="button" aria-pressed="false" hidden>
+      <span class="btn--shiori__ico" aria-hidden="true">🔖</span><span class="btn--shiori__text">しおりを はさむ</span>
+    </button>
+  </div>
+
+  <main id="main">
+
+    <!-- ==================== ひょうし と もくじ（#/） ==================== -->
+    <section class="view" id="view-mokuji">
+      <header class="cover">
+        <div class="cover__text">
+          <p class="cover__kicker">くらべて よもう</p>
+          <h1 class="cover__title">どうぶつの <ruby>赤<rt>あか</rt></ruby>ちゃん<br>ずかん</h1>
+          <p class="cover__sub">30しゅの どうぶつの <ruby>赤<rt>あか</rt></ruby>ちゃんが のって います</p>
+        </div>
+        <div class="cover__art" id="cover-art" aria-hidden="true"></div>
+        <nav class="cover__nav" aria-label="ずかんの とくべつな ページ">
+          <a class="booklink" href="#/sakuin"><span class="booklink__ico" aria-hidden="true">あ</span><span>さくいん</span></a>
+          <a class="booklink" href="#/kurabe"><span class="booklink__ico" aria-hidden="true">⚖️</span><span>おもさくらべ</span></a>
+          <a class="booklink" href="#/mikata"><span class="booklink__ico" aria-hidden="true">📖</span><span>ずかんの <ruby>見<rt>み</rt></ruby>かた</span></a>
+        </nav>
+      </header>
+
+      <h2 class="mokuji__h" id="mokuji-h">もくじ</h2>
+      <!-- すむ ところ（しょう）の つめ。中身は js/app.js の renderTabs() -->
+      <nav class="tabs" id="tabs" aria-labelledby="mokuji-h"></nav>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>
+        まだ しおりを はさんだ ページが ありません。<br>
+        どうぶつの ページの <ruby>上<rt>うえ</rt></ruby>に ある「🔖 しおりを はさむ」を おすと、ここに あつまります。
+      </p>
+    </section>
+
+    <!-- ==================== どうぶつの ページ（#/a/<id>。中身は js/page.js） ==================== -->
+    <section class="view" id="view-page" hidden></section>
+
+    <!-- ==================== さくいん（#/sakuin） ==================== -->
+    <section class="view" id="view-sakuin" hidden></section>
+
+    <!-- ==================== おもさくらべ（#/kurabe） ==================== -->
+    <section class="view" id="view-kurabe" hidden></section>
+
+    <!-- ==================== ずかんの 見かた（#/mikata） ==================== -->
+    <section class="view" id="view-mikata" hidden></section>
+
+  </main>
+
+  <!-- 子どもには いらない ことは、ここに 小さく まとめる -->
+  <footer class="site-footer">
+    <details class="otona">
+      <summary>おとなの かたへ（この ずかんに ついて）</summary>
+      <div class="otona__body">
+        <p>
+          小学1年生 国語「どうぶつの 赤ちゃん」の さいごの 学習（ほかの どうぶつの 赤ちゃんに ついて しらべ、
+          ひつような ことばや 文を 書きぬいて、わかった ことを まとめる）で、
+          図書室の 図鑑の かわりに 読む ための ずかんです。
+        </p>
+        <p>
+          文は、教科書の 型（くらべる 観点の じゅんに ならべた 文）や 表では 書いて いません。
+          「大きさ」「目や 耳」「おちち」などの 見出しも つけて いません。
+          生まれた ときの ようすや 大きく なって いく ようすが どこに 書いて あるかを、子どもが 読んで 見つける ためです。
+        </p>
+        <p>
+          文は、動物園・水族館・大学・公的機関 などの 資料で しらべて 新しく 書き、
+          べつの 人が もう いちど たしかめて います。資料は 各ページの いちばん 下に あります。
+          写真は 使って よいと きめられた 本物の 写真です（<a href="credits.html">写真の 出典</a>）。
+        </p>
+      </div>
+    </details>
+    <!-- ⚠️ 行き先の リンクを 手で 書かない こと。中身は 正本の 部品
+         standards/web/giga-app-links.js（配布物 web/giga-app-links.js）が この 中に 出す。
+         ⚠️ <div> に しない こと（そこで 改行が 入る）。
+         ⚠️ data-links で「つかいかた」を 外して ある。docs/manual/ を 書いたら この 属性ごと 消す。 -->
+    <p class="site-footer__links"><span data-giga-links data-links="terms,privacy"></span></p>
+  </footer>
+
+  <script src="./web/giga-app-links.js" defer></script>
+  <script src="./web/giga-sw-updater.js" defer></script>
+
+  <script src="./js/animals-data.js"></script>
+  <script src="./js/photo-credits.js"></script>
+  <script src="./js/zukan-data.js"></script>
+  <script src="./js/page.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+
+</html>

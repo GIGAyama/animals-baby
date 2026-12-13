@@ -1,0 +1,11 @@
+{
+  "name": "animals-baby",
+  "private": true,
+  "description": "1年生 国語「どうぶつの 赤ちゃん」で読む、どうぶつの赤ちゃんずかん。ビルドも依存パッケージも無い（npm install は要らない）。",
+  "scripts": {
+    "check": "node scripts/check-standard.mjs && node tools/check-zukan.mjs && node tools/build-credits.mjs --check && node tools/build-sw.mjs --check",
+    "build:sw": "node tools/build-sw.mjs",
+    "build:fonts": "node tools/fonts/build-fonts.mjs",
+    "build:credits": "node tools/build-credits.mjs"
+  }
+}

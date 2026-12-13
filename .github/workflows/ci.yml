@@ -1,0 +1,62 @@
+# =====================================================================
+# ci.yml — このリポジトリの点検
+# =====================================================================
+# 素の HTML / CSS / JavaScript で配信していて、ビルドも npm の依存も持たない。
+# それでも次のことは機械で見ておきたい。
+#
+#   1. syntax   — .js が構文として壊れていないか。GitHub Pages は
+#      壊れた JavaScript でもそのまま配るので、画面が白いまま公開される。
+#   2. standard — GIGA Standard v5 の共通の検査（Zero-CDN・CSP・SW・アイコン など）。
+#   3. zukan    — どうぶつの ページの 中身のきまり（ふりがな・1・2年の漢字・分かち書き・
+#      観点の材料がそろっているか・見出しに観点のことばを書いていないか・出典）と、
+#      写真の出典がそろっているか。
+#      ⚠️ 事実が正しいかは見られない。それは src を読んで人が確かめる。
+#   4. sw       — SW の版が中身と一致しているか（直した画面が端末に届くか）。
+#   5. drift    — 配られた共通のファイルが正本からずれていないか。
+# =====================================================================
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: .js の構文検査（配られたスキルは除く）
+        run: |
+          set -e
+          fail=0
+          n=0
+          for f in $(find . -name '*.js' -not -path './.claude/*' -not -path './.agents/*' -not -path './node_modules/*' -not -path './.git/*'); do
+            node --check "$f" || fail=1
+            n=$((n+1))
+          done
+          echo "$n 本の .js を見ました"
+          exit $fail
+      - name: GIGA Standard v5 の共通の検査
+        run: node scripts/check-standard.mjs
+      - name: どうぶつの ページの 中身と 写真の 出典
+        run: node tools/check-zukan.mjs
+      - name: 写真の出典の一覧（credits.html）が最新か
+        run: node tools/build-credits.mjs --check
+      - name: SW の版が中身と一致しているか
+        run: node tools/build-sw.mjs --check
+
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: GIGAyama/GIGAyama.github.io
+          path: .standards-src
+      - name: 正本とのずれ検知
+        run: node .standards-src/standards/check-drift.mjs --standards .standards-src/standards

@@ -1,0 +1,28 @@
+{
+  "_comment": "GIGA Standard v5 の共通の検査（scripts/check-standard.mjs）と、画面の実測（giga-measure）が読む。",
+  "standard": {
+    "repoName": "animals-baby",
+    "sw": "static",
+    "swSource": "sw.js",
+    "manifest": "manifest.webmanifest",
+    "jsDirs": [
+      "js",
+      "web"
+    ],
+    "cssDirs": [
+      "css"
+    ],
+    "htmlFiles": [
+      "index.html",
+      "offline.html"
+    ],
+    "imageDirs": [
+      "icons",
+      "assets"
+    ],
+    "skips": []
+  },
+  "measure": {
+    "tapMinPx": 48
+  }
+}
