@@ -115,7 +115,24 @@
     return null;
   }
 
-  function photoOf(a) { return 'assets/' + a.id + '.webp'; }
+  /* 写真は 3つの 時期（生まれた ばかり・大きく なって きた ころ・おとな）。
+     photo-credits.js の 1しゅ ぶんは 配列。main: true の 1まいを、もくじの カードなどに つかう。 */
+  var STAGES = ['umare', 'sodachi', 'otona'];
+  function photosOf(a) {
+    var c = window.photoCredits && window.photoCredits[a.id];
+    if (!c) { return []; }
+    var list = Array.isArray(c) ? c.slice() : [c];
+    return list.sort(function (x, y) { return STAGES.indexOf(x.stage) - STAGES.indexOf(y.stage); });
+  }
+  function mainPhoto(a) {
+    var list = photosOf(a);
+    for (var i = 0; i < list.length; i++) { if (list[i].main) { return list[i]; } }
+    return list[0] || null;
+  }
+  function photoOf(a) {
+    var m = mainPhoto(a);
+    return m && m.file ? m.file : 'assets/' + a.id + '.webp';
+  }
 
   /* ------------------------------------------------------------------
      ページばんごう
@@ -196,7 +213,7 @@
   /* page.js に わたす 道具 */
   window.abApp = {
     store: store, book: book, chapMap: chapMap, esc: esc, bare: bare,
-    speak: speak, stopSpeech: stopSpeech, photoOf: photoOf
+    speak: speak, stopSpeech: stopSpeech, photoOf: photoOf, photosOf: photosOf, mainPhoto: mainPhoto
   };
 
   /* ==================================================================
@@ -482,7 +499,8 @@
       '<div class="mikata__page" aria-hidden="true">' +
       '<div class="mk mk--band"><b>1</b>そうげんに すむ どうぶつ<span>1ページ</span></div>' +
       '<div class="mk mk--name"><b>2</b>' + lion.name + '</div>' +
-      '<div class="mk mk--photo"><b>3</b>' + imgHTML(lion, '', true) + '</div>' +
+      '<div class="mk mk--photo"><b>3</b>' + imgHTML(lion, '', true) +
+      '<span class="mk__stages" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span></div>' +
       '<div class="mk mk--pen"><b>4</b>✏️ <ruby>線<rt>せん</rt></ruby>を ひく</div>' +
       '<div class="mk mk--head"><b>5</b><ruby>見出<rt>みだ</rt></ruby>し　🔊</div>' +
       '<div class="mk mk--text"><b>6</b><i></i><i></i><i></i></div>' +
@@ -492,7 +510,8 @@
       '<ol class="mikata__list">' +
       '<li><b>1</b>すむ ところの なかまと、ページばんごう。「〇ページの △△」と つたえあえます。</li>' +
       '<li><b>2</b>どうぶつの <ruby>名<rt>な</rt></ruby>まえと、ひとこと。</li>' +
-      '<li><b>3</b><ruby>赤<rt>あか</rt></ruby>ちゃんの しゃしん。</li>' +
+      '<li><b>3</b><ruby>赤<rt>あか</rt></ruby>ちゃんの しゃしん。<ruby>下<rt>した</rt></ruby>の ボタンで、' +
+      '「<ruby>生<rt>う</rt></ruby>まれた ばかり」「<ruby>大<rt>おお</rt></ruby>きく なって きた ころ」「おとな」の しゃしんに かわります。</li>' +
       '<li><b>4</b>ペンを えらんで <ruby>文<rt>ぶん</rt></ruby>を なぞると、<ruby>線<rt>せん</rt></ruby>が ひけます。</li>' +
       '<li><b>5</b><ruby>見出<rt>みだ</rt></ruby>し。🔊を おすと、こえで よみます。</li>' +
       '<li><b>6</b>せつめいの <ruby>文<rt>ぶん</rt></ruby>。</li>' +

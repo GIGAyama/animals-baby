@@ -27,18 +27,24 @@ const bare = (h) => String(h).replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, 
 const order = [];
 for (const c of animalChapters) for (const a of animalsData) if (a.chapter === c.id) order.push(a);
 
+// 1しゅ ぶんは 3つの 時期の 写真（生まれた ばかり・大きく なって きた ころ・おとな）。ない 時期も ある
+const STAGE = { umare: '生まれた ばかり', sodachi: '大きく なって きた ころ', otona: 'おとな' };
+const ORDER = ['umare', 'sodachi', 'otona'];
+let count = 0;
 const items = order.map((a, i) => {
-  const c = photoCredits[a.id];
-  if (!c) return '';
-  return `      <li>
+  const raw = photoCredits[a.id];
+  if (!raw) return '';
+  const list = (Array.isArray(raw) ? raw : [raw]).slice().sort((x, y) => ORDER.indexOf(x.stage) - ORDER.indexOf(y.stage));
+  count += list.length;
+  return list.map((c) => `      <li>
         <img src="${esc(c.file)}" width="160" height="120" alt="${esc(c.alt || bare(a.name))}" loading="lazy" decoding="async">
         <div>
-          <p class="name">${i + 1}ページ　${esc(bare(a.name))}${a.full && a.full !== a.name ? `（${esc(a.full)}）` : ''}</p>
+          <p class="name">${i + 1}ページ　${esc(bare(a.name))}${a.full && a.full !== a.name ? `（${esc(a.full)}）` : ''}${c.stage ? `　<span class="stage">${esc(STAGE[c.stage] || c.stage)}${c.age ? `（${esc(bare(c.age))}）` : ''}</span>` : ''}</p>
           <p><a class="file" href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></p>
           <p>撮影：${esc(c.author)}／<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.license)}</a>（Wikimedia Commons）</p>
           <p>かえた ところ：${esc(c.changes)}</p>
         </div>
-      </li>`;
+      </li>`).join('\n');
 }).join('\n');
 
 const html = `<!DOCTYPE html>
@@ -62,6 +68,7 @@ const html = `<!DOCTYPE html>
     li img { width: 160px; height: 120px; object-fit: cover; border-radius: 10px; }
     li p { margin: 0; font-size: .9rem; }
     li .name { font-weight: 700; font-size: 1.05rem; }
+    li .stage { font-weight: 400; font-size: .9rem; color: #545b69; }
     .back { display: inline-flex; align-items: center; min-height: 48px; }
     /* 1行に 1つだけの リンクは、指で おしやすい 高さを とる */
     .file { display: inline-flex; align-items: center; min-height: 48px; }
@@ -96,5 +103,5 @@ if (process.argv.includes('--check')) {
   console.log('credits.html は 最新です。');
 } else {
   fs.writeFileSync(out, html, 'utf8');
-  console.log(`credits.html を 書きました（${order.length}まい）。`);
+  console.log(`credits.html を 書きました（${count}まい）。`);
 }

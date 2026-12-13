@@ -52,9 +52,11 @@
      ライセンスの きまりで 出す。写真の 下には 撮影者と ライセンスだけを 小さく、
      ファイル名・元の ページ・かえた ところは「おとなの かたへ」に まとめる。
      ------------------------------------------------------------------ */
-  function creditOf(a) {
-    return window.photoCredits && window.photoCredits[a.id] || null;
-  }
+  var STAGE_NAME = {
+    umare: '<ruby>生<rt>う</rt></ruby>まれた ばかり',
+    sodachi: '<ruby>大<rt>おお</rt></ruby>きく なって きた ころ',
+    otona: 'おとな'
+  };
 
   function licenseLink(c) {
     return c.licenseUrl
@@ -62,21 +64,62 @@
       : esc(c.license);
   }
 
-  function creditShort(a) {
-    var c = creditOf(a);
+  function creditShort(c) {
     if (!c) { return ''; }
-    return '<figcaption class="credit">📷 ' +
-      '<a href="' + esc(c.source) + '" target="_blank" rel="noopener noreferrer">' + esc(c.author || 'Wikimedia Commons') + '</a>' +
-      '（' + licenseLink(c) + '）</figcaption>';
+    return '📷 <a href="' + esc(c.source) + '" target="_blank" rel="noopener noreferrer">' + esc(c.author || 'Wikimedia Commons') + '</a>' +
+      '（' + licenseLink(c) + '）';
   }
 
   function creditFull(a) {
-    var c = creditOf(a);
+    var list = A.photosOf(a);
+    if (!list.length) { return ''; }
+    return '<h4>写真の 出典</h4><ul class="otona__photos">' + list.map(function (c) {
+      return '<li>' + (list.length > 1 ? '<b>' + (STAGE_NAME[c.stage] || '') + '</b>：' : '') +
+        '<a href="' + esc(c.source) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + '</a>' +
+        '／撮影：' + esc(c.author || '') + '／' + licenseLink(c) + '（Wikimedia Commons）' +
+        (c.changes ? '<br>かえた ところ：' + esc(c.changes) : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  /* 写真と、時期を えらぶ ボタン。はじめは いちばん はやい 時期（ふつうは 生まれた ばかり）を 出す。 */
+  function badgeText(c) {
     if (!c) { return ''; }
-    return '<h4>写真の 出典</h4>' +
-      '<p><a href="' + esc(c.source) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + '</a>' +
-      '／撮影：' + esc(c.author || '') + '／' + licenseLink(c) + '（Wikimedia Commons）' +
-      (c.changes ? '<br>かえた ところ：' + esc(c.changes) : '') + '</p>';
+    return (STAGE_NAME[c.stage] || '') + (c.age ? '<span class="photo__age">（' + c.age + '）</span>' : '');
+  }
+
+  function photoHTML(a) {
+    var list = A.photosOf(a);
+    var c = list[0] || null;
+    var src = c && c.file ? c.file : A.photoOf(a);
+    var alt = c && c.alt ? c.alt : A.bare(a.name) + 'の 赤ちゃんの しゃしん';
+    var tabs = list.length > 1
+      ? '<div class="stages" role="group" aria-label="しゃしんの 時期">' + list.map(function (p, i) {
+        return '<button type="button" class="stage js-stage" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' +
+          '<span class="stage__no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="stage__name">' + (STAGE_NAME[p.stage] || '') + '</span></button>';
+      }).join('') + '</div>'
+      : '';
+    return '<figure class="photo">' +
+      '<div class="photo__frame"><img class="js-photo" src="' + esc(src) + '" width="800" height="600" alt="' + esc(alt) + '" decoding="async">' +
+      (list.length > 1 ? '<p class="photo__badge js-badge">' + badgeText(c) + '</p>' : '') + '</div>' +
+      tabs +
+      '<figcaption class="credit js-credit">' + creditShort(c) + '</figcaption>' +
+      '</figure>';
+  }
+
+  function showStage(i) {
+    if (!S) { return; }
+    var c = A.photosOf(S.a)[i];
+    if (!c) { return; }
+    var img = $('.js-photo', S.el);
+    if (img) { img.src = c.file; img.alt = c.alt || ''; }
+    var badge = $('.js-badge', S.el);
+    if (badge) { badge.innerHTML = badgeText(c); }
+    var cr = $('.js-credit', S.el);
+    if (cr) { cr.innerHTML = creditShort(c); }
+    $$('.js-stage', S.el).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === String(i)));
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -243,7 +286,6 @@
   function pageHTML(a, d) {
     var chap = A.chapMap[a.chapter] || { icon: '', name: '' };
     var no = A.book.pageOf(a.id);
-    var c = creditOf(a);
     var full = a.full && a.full !== a.name && a.full.indexOf(a.name) < 0 &&
       a.full.replace(/[ァ-ヶ]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0x60); }).indexOf(a.kana) < 0
       ? '<span class="page__full">（' + esc(a.full) + '）</span>' : '';
@@ -264,11 +306,7 @@
       '<div class="page__body">' +
 
       '<div class="page__fig">' +
-      '<figure class="photo">' +
-      '<div class="photo__frame"><img src="' + esc(A.photoOf(a)) + '" width="800" height="600" alt="' +
-      esc(c && c.alt ? c.alt : A.bare(a.name) + 'の 赤ちゃんの しゃしん') + '" decoding="async"></div>' +
-      creditShort(a) +
-      '</figure>' +
+      photoHTML(a) +
       kazuHTML(d) +
       '</div>' +
 
@@ -457,6 +495,7 @@
     el.addEventListener('click', function (e) {
       if (!S) { return; }
       var b;
+      if ((b = e.target.closest('.js-stage'))) { showStage(Number(b.getAttribute('data-i'))); return; }
       if ((b = e.target.closest('.js-say'))) { speakSection(b); return; }
       if ((b = e.target.closest('.js-pen'))) { setTool(b.getAttribute('data-tool')); return; }
       if ((b = e.target.closest('.js-undo'))) { undo(); return; }
