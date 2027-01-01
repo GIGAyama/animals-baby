@@ -18,7 +18,7 @@
      ・ほかの アプリの キャッシュを 消さない（おなじ ドメインの なかま）。
        消すのは CACHE_PREFIX で はじまる ものだけ。
    ========================================================================= */
-const APP_VERSION = 'v8d0af4da'; /* __APP_VERSION__ */
+const APP_VERSION = 'vd9fe81d8'; /* __APP_VERSION__ */
 const CACHE_PREFIX = 'animals-baby-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 
@@ -26,6 +26,9 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './offline.html',
+  './credits.html',
+  './privacy.html',
+  './terms.html',
   './manifest.webmanifest',
   './install-hook.js',
   './fonts.css',
@@ -47,6 +50,18 @@ const PRECACHE_URLS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
 ];
+
+/* ひらいた ページを、なんの 名前で しまって おくか。PRECACHE_URLS に ない ページは null（しまわない）。
+   ⚠️ どの ページも './index.html' の 名前で しまわない こと。まえは そう して いた。
+      利用規約などを 1回 見る、404 や 503 が 1回 かえる、それだけで しまって あった
+      ずかんが その ページと 入れかわり、つぎに ネットなしで ひらくと ずかんが 出なかった。
+      tests/offline-start.test.mjs が 見はって いる。 */
+const HOME_PATH = new URL('./', self.location.href).pathname;
+function pageKeyOf(url) {
+  if (!url.pathname.startsWith(HOME_PATH)) { return null; }
+  const key = './' + (url.pathname.slice(HOME_PATH.length) || 'index.html');
+  return PRECACHE_URLS.includes(key) ? key : null;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)));
@@ -72,16 +87,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) { return; }
 
-  /* ページを ひらく とき：まず ネット、だめなら しまって ある もの、それも なければ offline.html */
+  /* ページを ひらく とき：まず ネット、だめなら しまって ある その ページ、
+     なければ ずかんの はじめの ページ、それも なければ offline.html */
   if (req.mode === 'navigate') {
+    const pageKey = pageKeyOf(url);
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
+          if (pageKey && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(pageKey, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./offline.html')))
+        .catch(async () => (pageKey && (await caches.match(pageKey)))
+          || (await caches.match('./index.html'))
+          || caches.match('./offline.html'))
     );
     return;
   }
