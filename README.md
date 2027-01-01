@@ -98,6 +98,7 @@ credits.html          写真の出典の一覧ページ（tools/build-credits.mj
 fonts.css, fonts/     書体（BIZ UDPGothic・Kosugi Maru）。tools/fonts/build-fonts.mjs が作る
 sw.js                 オフラインで開けるようにする。版は tools/build-sw.mjs が中身から決める
 tools/check-zukan.mjs zukan-data.js と写真のきまりを検査（CI でも走る）
+tests/                ネットがなくても起動するかの検査（sw.js を動かして確かめる。CI でも走る）
 ```
 
 ビルドは不要です。npm のパッケージも使いません。ファイルを置くだけで動きます。
@@ -160,6 +161,7 @@ node scripts/check-standard.mjs      # GIGA Standard v5 の品質ゲート
 node tools/check-zukan.mjs           # 文と写真のきまり
 node tools/build-credits.mjs --check # credits.html が出典とそろっているか
 node tools/build-sw.mjs              # 最後に。SW の版を中身から決める（--check で確かめる）
+node --test tests/*.test.mjs         # ネットがなくても起動するか
 ```
 
 ---
